@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.20.2"
+__generated_with = "0.23.11"
 app = marimo.App(width="medium")
 
 
@@ -20,7 +20,7 @@ def _():
 
     from breaking_lab import keypoint_db, normalize_pose  # noqa: E402
 
-    return REPO, keypoint_db, mo, normalize_pose, np, pd
+    return REPO, keypoint_db, mo, normalize_pose, np
 
 
 @app.cell
@@ -115,7 +115,7 @@ def _(con, mo, move_sel, where_clause, year_sel):
         "> No keypoints yet. Run **`make fetch`** to download + compact BRACE into "
         "`data/keypoints/*.parquet` (small enough to commit straight into git)."
     )
-    return (sel,)
+    return
 
 
 @app.cell
@@ -150,15 +150,13 @@ def _(con, mo, normalize_pose, np, run, where_clause):
 
 @app.cell
 def _(mo):
-    mo.md(
-        """
-        ---
-        **molab / Blackwell** — push to GitHub, open the synced molab notebook,
-        toggle the GPU (specs button in the header), then run training as a script:
-        `python notebook.py`. Export checkpoints via `mo.download(...)` or push to
-        HF/R2. Nothing important lives on molab — git is the source of truth.
-        """
-    )
+    mo.md("""
+    ---
+    **molab / Blackwell** — push to GitHub, open the synced molab notebook,
+    toggle the GPU (specs button in the header), then run training as a script:
+    `python notebook.py`. Export checkpoints via `mo.download(...)` or push to
+    HF/R2. Nothing important lives on molab — git is the source of truth.
+    """)
     return
 
 
