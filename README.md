@@ -1,33 +1,29 @@
 # breaking-lab
 
-Marimo notebook + dashboard over the **BRACE** breakdancing keypoint dataset.
-Prototype on the M1, train on **molab**'s Blackwell GPU. Git is the source of truth.
+A marimo notebook that turns BRACE keypoints into a queryable research dashboard.
 
-## Workflow
+**Reviewed 2026-11-27** · 2026-06-29 → 2026-08-20 · 5 commits
+
+- **What it is** — uv-managed Python workspace with parquet shards and a DuckDB read lens
+- **Focus** — keeping motion experiments reproducible on an M1 until a GPU is actually needed
+- **Learning outcome** — slice real keypoints in SQL, chart them, then export checkpoints from molab
+- **Innovation** — torch lives in an opt-in extra, so daily boot and dashboard launch never pay the ML import cost
+- **Build** — 52 days, 5 commits
+
+## Screenshots / evidence
+
+No captured visual surface — neither the notebook nor the dashboard has a committed capture
+
+## Run
 
 ```bash
-make boot     # once — install env
-make dev      # daily — edit notebook.py live (Claude Code)
-make fetch    # get BRACE keypoints → data/keypoints/*.parquet
-make dash     # serve as a dashboard
-make ml       # add torch — only when training
-git push      # sync everywhere
+make boot
+make dev
+make fetch
+make dash
 ```
 
-**GPU:** open the GitHub-synced notebook on [molab](https://molab.marimo.io),
-toggle the Blackwell GPU (header), run `python notebook.py`. Export checkpoints
-with `mo.download(...)`. Nothing lives on molab — push to git.
+## Details
 
-## Layout
-
-| path | what |
-|---|---|
-| `notebook.py` | notebook + dashboard |
-| `src/breaking_lab/` | logic (load + normalize) |
-| `scripts/fetch_brace.py` | download + compact keypoints |
-| `theme.css` | design tokens |
-| `data/keypoints/` | committed parquet |
-| `docs/legacy-research/` | migrated prior research |
-
-BRACE — ECCV 2022, [dmoltisanti/brace](https://github.com/dmoltisanti/brace).
-License **S-Lab 1.0 (non-commercial)**.
+- Git is the sync path to molab; nothing persists on the GPU host
+- BRACE ships under S-Lab 1.0 (non-commercial)
